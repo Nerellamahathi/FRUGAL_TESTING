@@ -1,0 +1,8 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Frugal Q1" verbose="1">
+  <test name="UI race and corrupt cart">
+    <classes>
+      <class name="tests.Q1RaceConditionTest"/>
+    </classes>
+  </test>
+</suite>

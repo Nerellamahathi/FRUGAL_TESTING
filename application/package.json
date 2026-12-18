@@ -1,0 +1,7 @@
+{
+  "name": "frugal-q1-local-marketplace",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Controlled micro-frontend-style asynchronous marketplace sandbox",
+  "scripts": { "start": "node server.js" }
+}

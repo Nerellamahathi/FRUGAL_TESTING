@@ -1,0 +1,4 @@
+corruption=cart-quantity-price url=http://127.0.0.1:8080/api/cart/items/cart-1 quantity=1.5 price=INVALID-PRICE source=mitmproxy/corrupt_cart_response.py
+corruption=cart-quantity-price url=http://127.0.0.1:8080/api/cart/items/cart-1 quantity=1.5 price=INVALID-PRICE source=mitmproxy/corrupt_cart_response.py
+corruption=cart-quantity-price url=http://127.0.0.1:8080/api/cart/items/cart-1 quantity=1.5 price=INVALID-PRICE source=mitmproxy/corrupt_cart_response.py
+corruption=cart-quantity-price url=http://127.0.0.1:8080/api/cart/items/cart-1 quantity=1.5 price=INVALID-PRICE source=mitmproxy/corrupt_cart_response.py

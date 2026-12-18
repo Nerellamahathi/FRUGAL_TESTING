@@ -1,0 +1,6 @@
+executedAt=2026-12-18T18:46:13.996779300Z
+listing={success=true, elapsedMs=67, observations=[{skeletons=0, cards=4, ariaBusy=false, elapsedMs=67}], busySeen=true, skeletonSeen=true, falseSeen=true, cardsSeen=true, skeletonDisappearedAt=4701.899999976158, firstSizeSelector=[[[[ChromeDriver: chrome on windows (cd5634a465c901cbd1b8d2776f16c0ff)] -> id: listing]] -> css selector: .card:first-of-type .size-row button[data-size='M']]}
+race={succeeded=true, circuitBreakerOpen=false, failures=0, attempts=[{outcome=clicked}], clickTimestampsMs=[4702.600000023842, 4702.600000023842], differenceMs=0.0}
+cartReaction={accepted=false, injectedBy=mitmproxy:corrupt_cart_response.py, price=INVALID-PRICE, quantity=1.5}
+corruptMode=true
+appUrl=http://127.0.0.1:8080

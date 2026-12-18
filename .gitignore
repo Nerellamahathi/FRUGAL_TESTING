@@ -1,0 +1,7 @@
+target/
+evidence/screenshots/*.png
+evidence/logs/*.log
+evidence/reports/*
+node_modules/
+*.pyc
+__pycache__/

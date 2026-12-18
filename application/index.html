@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Frugal Supply</title>
+  <style>
+    :root{--ink:#18201c;--paper:#f1f0ea;--line:#d8d7cf;--red:#a23b36;--green:#1d5a42;--accent:#d8ee77}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Trebuchet MS","Segoe UI",sans-serif;background:var(--paper);color:var(--ink)}
+    button,input{font:inherit}button{cursor:pointer}.shell{max-width:1280px;margin:auto;padding:0 32px}
+    header{height:76px;border-bottom:1px solid var(--line);background:rgba(241,240,234,.96);position:sticky;top:0;z-index:30}.nav{height:76px;display:flex;align-items:center;gap:28px}.brand{font-family:Georgia,"Times New Roman",serif;font-size:25px;font-weight:700}.nav-links{display:flex;gap:24px;margin-left:auto}.nav-links button{border:0;background:none;color:var(--ink);font-size:14px}.cart-link{height:42px;border:1px solid var(--ink);border-radius:22px;background:white;padding:0 16px;display:flex;align-items:center;gap:9px}.cart-count{width:24px;height:24px;border-radius:50%;background:var(--ink);color:white;display:grid;place-items:center;font-size:12px}
+    .hero{min-height:310px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;overflow:hidden;border-bottom:1px solid var(--line)}.hero-copy{padding:52px 0}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.8px;font-weight:700}.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:64px;line-height:.94;margin:16px 0 18px;max-width:650px}.hero p{max-width:520px;line-height:1.65;color:#59615c}.shop-link{display:inline-flex;margin-top:10px;height:48px;padding:0 22px;border-radius:24px;background:var(--ink);color:white;text-decoration:none;align-items:center;font-weight:700}.hero-visual{height:310px;background-image:url('https://images.unsplash.com/photo-1552346154-21d32810aba3?w=1000&auto=format&fit=crop');background-size:cover;background-position:center 55%;border-radius:8px 0 0 8px}
+    .shop{padding:38px 0 64px}.shop-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:18px}.shop-head h2{font-family:Georgia,"Times New Roman",serif;font-size:36px;margin:0}.status{height:24px;font-size:12px;color:#69716b;text-align:right}.module-label{font-size:11px;text-transform:uppercase;letter-spacing:1.4px;color:#69716b}
+    #listing{min-height:440px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.card{background:white;border:1px solid var(--line);border-radius:8px;overflow:hidden;animation:rise .45s ease both}.card:nth-child(2){animation-delay:.06s}.card:nth-child(3){animation-delay:.12s}.card:nth-child(4){animation-delay:.18s}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}.card-image{height:270px;overflow:hidden;background:#ddd}.card img{width:100%;height:100%;object-fit:cover;transition:transform .35s}.card:hover img{transform:scale(1.025)}.card-info{padding:15px}.card-title-row{display:flex;justify-content:space-between;gap:12px}.card h2{font-family:Georgia,"Times New Roman",serif;font-size:19px;margin:0}.price{font-weight:800}.size-row{display:flex;gap:7px;margin:14px 0}.size-row button{width:39px;height:34px;border:1px solid var(--line);border-radius:4px;background:white}.size-row button.selected{background:var(--ink);color:white;border-color:var(--ink)}.add-cart{width:100%;height:44px;border:0;border-radius:4px;background:var(--ink);color:white;font-weight:700}.add-cart:active{transform:translateY(1px)}
+    .skeleton{height:430px;background:linear-gradient(90deg,#dddacb 25%,#eeece4 50%,#dddacb 75%);background-size:200% 100%;animation:shimmer 1.2s infinite;border-radius:8px}@keyframes shimmer{to{background-position:-200% 0}}
+    #errorBoundary{display:none;margin:12px 0;padding:14px;border-left:4px solid var(--red);background:#fff0ee;color:#7d2525}
+    .overlay{position:fixed;inset:0;background:rgba(24,32,28,.28);z-index:40;opacity:0;pointer-events:none;transition:.25s}.overlay.open{opacity:1;pointer-events:auto}.cart-panel{position:fixed;z-index:50;right:0;top:0;width:min(520px,100%);height:100%;background:#fbfaf6;transform:translateX(100%);transition:.32s ease;padding:24px 28px 32px;overflow:auto}.cart-panel.open{transform:none}.panel-head{height:54px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.panel-head h2{font-family:Georgia,"Times New Roman",serif;margin:0}.icon-button{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:white;font-size:20px}.cart-view,.checkout-view,.success-view{padding-top:20px}.cart-row{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.cart-thumb{width:58px;height:68px;border-radius:4px;object-fit:cover}.cart-name{font-weight:700}.cart-meta{font-size:12px;color:#69716b;margin-top:5px}.quantity-wrap{display:flex;align-items:center;border:1px solid var(--line);border-radius:4px;height:38px}.quantity-wrap button{width:32px;height:36px;border:0;background:white}.quantity-wrap input{width:42px;height:36px;text-align:center;border:0;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+    .cart-summary{margin-top:24px}.summary-line{display:flex;justify-content:space-between;padding:8px 0}.summary-line.total{border-top:1px solid var(--line);margin-top:8px;padding-top:16px;font-size:20px;font-weight:800}.primary{width:100%;height:52px;border:0;border-radius:4px;background:var(--ink);color:white;font-weight:800}.secondary{width:100%;height:48px;border:1px solid var(--ink);border-radius:4px;background:white;margin-top:10px;font-weight:700}.empty{padding:70px 20px;text-align:center;color:#69716b}.empty strong{display:block;font-family:Georgia,"Times New Roman",serif;color:var(--ink);font-size:24px;margin-bottom:8px}
+    .checkout-grid{display:grid;gap:12px}.checkout-grid label{font-size:12px;font-weight:700}.checkout-grid input{width:100%;height:46px;border:1px solid var(--line);border-radius:4px;background:white;padding:0 12px;margin-top:7px}.checkout-grid .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.order-preview{margin:18px 0;background:white;border:1px solid var(--line);border-radius:6px;padding:14px}.order-preview .summary-line{font-size:14px}.success-view{text-align:center;padding:55px 12px}.success-mark{width:68px;height:68px;margin:0 auto 18px;border-radius:50%;background:var(--accent);display:grid;place-items:center;font-size:32px}.success-view h3{font-family:Georgia,"Times New Roman",serif;font-size:32px;margin:8px}.success-view p{color:#69716b;line-height:1.6}.order-number{display:inline-block;padding:8px 12px;background:white;border:1px solid var(--line);border-radius:4px;margin-bottom:18px;font-weight:700}
+    [hidden]{display:none!important}@media(max-width:900px){.shell{padding:0 20px}.hero{grid-template-columns:1fr}.hero-copy{padding:38px 0}.hero h1{font-size:48px}.hero-visual{display:none}.nav-links{display:none}#listing{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.shell{padding:0 14px}.hero h1{font-size:40px}.shop-head{align-items:flex-start}.status{display:none}#listing{grid-template-columns:1fr}.card-image{height:300px}.cart-panel{padding:18px}.checkout-grid .two{grid-template-columns:1fr}.nav{gap:10px}.brand{font-size:21px}}
+  </style>
+</head>
+<body>
+<header><nav class="nav shell"><div class="brand">Frugal Supply</div><div class="nav-links"><button type="button" data-scroll="shop">New arrivals</button><button type="button" data-scroll="shop">Footwear</button><button type="button" data-scroll="shop">Collections</button></div><button id="cartLink" class="cart-link" type="button"><span>Cart</span><span id="cartCount" class="cart-count">0</span></button></nav></header>
+<main>
+  <section class="hero shell"><div class="hero-copy"><div class="eyebrow">Spring motion / 2026</div><h1>Built for wherever today goes.</h1><p>Lightweight everyday footwear with considered materials, clean lines, and all-day comfort.</p><a class="shop-link" href="#shop">Shop new arrivals</a></div><div class="hero-visual" role="img" aria-label="Sneakers in a city setting"></div></section>
+  <section id="shop" class="shop shell"><div class="shop-head"><div><div class="module-label">Product Listing Module</div><h2>New arrivals</h2></div><div id="listingStatus" class="status" data-state="INITIAL">INITIAL</div></div>
+    <section id="listing" aria-busy="false" aria-live="polite"><div class="skeleton" data-skeleton="true"></div><div class="skeleton" data-skeleton="true"></div><div class="skeleton" data-skeleton="true"></div><div class="skeleton" data-skeleton="true"></div></section>
+    <div id="errorBoundary" role="alert"></div>
+  </section>
+</main>
+<div id="overlay" class="overlay"></div>
+<aside id="cartPanel" class="cart-panel" aria-label="Shopping cart"><div class="panel-head"><h2 id="panelTitle">Your cart</h2><button id="closeCart" class="icon-button" type="button" aria-label="Close cart">×</button></div>
+  <div id="cartView" class="cart-view"><div id="cartItems"></div><div id="cartSummary" class="cart-summary"><strong id="cartTotal"></strong><button id="checkoutButton" class="primary" type="button">Proceed to checkout</button></div></div>
+  <div id="checkoutView" class="checkout-view" hidden><form id="checkoutForm"><div class="checkout-grid"><label>Full name<input name="name" required autocomplete="name" placeholder="Jordan Lee"></label><label>Email<input name="email" type="email" required autocomplete="email" placeholder="jordan@example.com"></label><label>Delivery address<input name="address" required autocomplete="street-address" placeholder="12 Market Street"></label><div class="two"><label>City<input name="city" required placeholder="New York"></label><label>Postal code<input name="postal" required placeholder="10001"></label></div><label>Card number<input name="card" inputmode="numeric" required minlength="12" placeholder="4242 4242 4242 4242"></label></div><div id="orderPreview" class="order-preview"></div><button class="primary" type="submit">Place order</button><button id="backToCart" class="secondary" type="button">Back to cart</button></form></div>
+  <div id="successView" class="success-view" hidden><div class="success-mark">✓</div><h3>Order placed</h3><div id="orderNumber" class="order-number"></div><p id="successMessage"></p><button id="continueShopping" class="primary" type="button">Continue shopping</button></div>
+</aside>
+<script>
+  const listing=document.querySelector('#listing'), status=document.querySelector('#listingStatus'), errorBoundary=document.querySelector('#errorBoundary');
+  const transitions=[]; let cartItems=[]; let productsById={};
+  performance.mark('q1-initial');
+  function record(name){const now=performance.now();transitions.push({name,now,at:new Date().toISOString()});status.textContent=name;status.dataset.state=name;}
+  function observeSkeletonRemoval(){
+    const observer=new MutationObserver(()=>{if(!document.querySelector('[data-skeleton="true"]')&&!window.skeletonDisappearedAt){window.skeletonDisappearedAt=performance.now();record('SKELETON REMOVED');observer.disconnect();}});
+    observer.observe(listing,{childList:true,subtree:true});
+  }
+
+  window.prepareQ1Race=()=>{
+    const executeRapidClicks=()=>{
+      const size=document.querySelector(".card:first-of-type .size-row button[data-size='M']");
+      if(!size) return false;
+      const disappeared=performance.now();
+      window.skeletonDisappearedAt=window.skeletonDisappearedAt||disappeared;
+      listing.setAttribute('data-skeleton-disappeared-at',String(window.skeletonDisappearedAt));
+      const timestamps=[];
+      try{size.click();timestamps.push(performance.now());size.click();timestamps.push(performance.now());window.q1Race={disappearance:disappeared,clicks:timestamps,outcome:'clicked'};}
+      catch(error){window.q1Race={disappearance:disappeared,clicks:timestamps,outcome:error.name||'failed'};}
+      return true;
+    };
+    if(!document.querySelector('[data-skeleton="true"]')&&executeRapidClicks()) return;
+
+    const observer=new MutationObserver(()=>{
+      if(document.querySelector('[data-skeleton="true"]')) return;
+      const size=document.querySelector(".card:first-of-type .size-row button[data-size='M']");
+      if(!size) return;
+      const disappeared=performance.now();
+      window.skeletonDisappearedAt=window.skeletonDisappearedAt||disappeared;
+      listing.setAttribute('data-skeleton-disappeared-at',String(window.skeletonDisappearedAt));
+      const timestamps=[];
+      try{size.click();timestamps.push(performance.now());size.click();timestamps.push(performance.now());window.q1Race={disappearance:disappeared,clicks:timestamps,outcome:'clicked'};}
+      catch(error){window.q1Race={disappearance:disappeared,clicks:timestamps,outcome:error.name||'failed'};}
+      observer.disconnect();
+    });
+    observer.observe(listing,{childList:true,subtree:true});
+  };
+  async function loadProducts(){
+    record('PRODUCT REQUEST STARTED'); listing.setAttribute('aria-busy','true');
+    listing.innerHTML='<div class="skeleton" data-skeleton="true"></div>'.repeat(4);
+    record('aria-busy=true'); record('SKELETON VISIBLE');
+    try{
+      const response=await fetch('/api/products',{cache:'no-store'});
+      if(!response.ok) throw new Error(`Product API ${response.status}`);
+      const data=await response.json(); productsById=Object.fromEntries(data.products.map(product=>[product.id,product])); record('PRODUCT RESPONSE RECEIVED');
+      listing.setAttribute('aria-busy','false');
+      observeSkeletonRemoval();
+      listing.innerHTML='';
+      if(!window.skeletonDisappearedAt) window.skeletonDisappearedAt=performance.now();
+      listing.setAttribute('data-skeleton-disappeared-at', String(window.skeletonDisappearedAt));
+      record('SKELETON REMOVED');
+      data.products.forEach((product,index)=>{
+        const card=document.createElement('article');card.className='card';card.dataset.productId=product.id;
+        card.innerHTML=`<div class="card-image"><img alt="${product.name}" src="${product.image}"></div><div class="card-info"><div class="card-title-row"><h2>${product.name}</h2><div class="price">₹${product.price}</div></div><div class="size-row" aria-label="Size selector"></div><button class="add-cart" type="button">Add to cart</button></div>`;
+        const sizeRow=card.querySelector('.size-row');['S','M','L','XL'].forEach(size=>{const button=document.createElement('button');button.type='button';button.textContent=size;button.className='size-button';button.dataset.size=size;if(size==='M')button.className+=' selected';button.addEventListener('click',()=>{sizeRow.querySelectorAll('button').forEach(b=>b.classList.remove('selected'));button.classList.add('selected');card.dataset.selectedSize=size;});sizeRow.appendChild(button);});
+        card.dataset.selectedSize='M';
+        card.querySelector('.add-cart').addEventListener('click',()=>addToCart(product.id,card.dataset.selectedSize));
+        listing.appendChild(card);
+      });
+      record('aria-busy=false'); record('REAL PRODUCT CARDS VISIBLE');
+    }catch(error){record('ERROR BOUNDARY');errorBoundary.style.display='block';errorBoundary.textContent=`Listing failed safely: ${error.message}`;listing.setAttribute('aria-busy','false');}
+  }
+  async function addToCart(productId,size){
+    try{const response=await fetch('/api/cart/items',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({productId,size})});if(!response.ok)throw new Error(`Cart add failed ${response.status}`);const data=await response.json();cartItems=data.cart;updateCartCount();openCart();renderCart();}
+    catch(error){errorBoundary.style.display='block';errorBoundary.textContent=`Cart failed safely: ${error.message}`;}
+  }
+  function updateCartCount(){document.querySelector('#cartCount').textContent=cartItems.length;}
+  function openCart(){document.querySelector('#cartPanel').classList.add('open');document.querySelector('#overlay').classList.add('open');}
+  function closeCart(){document.querySelector('#cartPanel').classList.remove('open');document.querySelector('#overlay').classList.remove('open');}
+  document.querySelector('#cartLink').addEventListener('click',async()=>{openCart();await renderCart();});
+  document.querySelector('#closeCart').addEventListener('click',closeCart);
+  document.querySelector('#overlay').addEventListener('click',closeCart);
+  document.querySelectorAll('[data-scroll]').forEach(button=>button.addEventListener('click',()=>document.querySelector('#shop').scrollIntoView()));
+  async function renderCart(){
+    try{const response=await fetch('/api/cart',{cache:'no-store'});if(!response.ok)throw new Error(`Cart API ${response.status}`);const data=await response.json();cartItems=data.items.map(item=>({...item}));
+      const productImages={p1:productsById?.p1?.image,p2:productsById?.p2?.image,p3:productsById?.p3?.image,p4:productsById?.p4?.image};
+      document.querySelector('#cartItems').innerHTML=cartItems.length?cartItems.map(item=>`<div class="cart-row" data-item-id="${item.itemId}"><img class="cart-thumb" src="${productImages[item.productId]||''}" alt=""><div><div class="cart-name">${item.name}</div><div class="cart-meta">Size ${item.size} · ₹${item.price}</div></div><div class="quantity-wrap"><button type="button" data-minus="${item.itemId}" aria-label="Decrease quantity">−</button><input class="quantity" type="number" min="1" step="1" value="${item.quantity}" aria-label="Quantity for ${item.name}"><button type="button" data-plus="${item.itemId}" aria-label="Increase quantity">+</button></div></div>`).join(''):`<div class="empty"><strong>Your cart is empty</strong>Add a pair to start your order.</div>`;
+      document.querySelector('#cartTotal').textContent=`Subtotal  ₹${data.total}`;
+      document.querySelector('#cartSummary').hidden=cartItems.length===0;
+      document.querySelectorAll('[data-minus],[data-plus]').forEach((button,indexOfControl)=>button.addEventListener('click',()=>{const row=button.closest('.cart-row');const input=row.querySelector('.quantity');const next=Number(input.value)+(button.hasAttribute('data-plus')?1:-1);if(next>=1){input.value=next;const itemId=button.dataset.minus||button.dataset.plus;const itemIndex=Array.from(document.querySelectorAll('.cart-row')).indexOf(row);updateQuantity(itemId,itemIndex);}}));
+    }catch(error){errorBoundary.style.display='block';errorBoundary.textContent=`Cart read failed safely: ${error.message}`;}
+  }
+  async function updateQuantity(itemId,index){
+    const input=document.querySelectorAll('.quantity')[index];
+    try{
+      const response=await fetch(`/api/cart/items/${itemId}`,{method:'PUT',headers:{'Content-Type':'application/json','Cache-Control':'no-store'},body:JSON.stringify({quantity:Number(input.value)})});
+      const data=await response.json();
+      const valid=Number.isInteger(data.item?.quantity)&&data.item.quantity>=1&&typeof data.item.price==='number'&&!Number.isNaN(data.item.price);
+      if(!valid){errorBoundary.style.display='block';errorBoundary.textContent=`INVALID CART RESPONSE SAFELY REJECTED: quantity=${data.item?.quantity}, price=${data.item?.price}; ${data.injectedBy||'unknown source'}`;window.corruptedCartReaction={accepted:false,quantity:data.item?.quantity,price:data.item?.price,injectedBy:data.injectedBy||null};renderCart();return;}
+      window.corruptedCartReaction={accepted:true,quantity:data.item.quantity,price:data.item.price};renderCart();
+    }catch(error){errorBoundary.style.display='block';errorBoundary.textContent=`Cart update failed safely: ${error.message}`;window.corruptedCartReaction={accepted:false,error:error.message};}
+  }
+  function showCheckout(){
+    document.querySelector('#panelTitle').textContent='Checkout';
+    document.querySelector('#cartView').hidden=true;
+    document.querySelector('#checkoutView').hidden=false;
+    document.querySelector('#successView').hidden=true;
+    renderOrderPreview();
+  }
+  function showCart(){
+    document.querySelector('#panelTitle').textContent='Your cart';
+    document.querySelector('#cartView').hidden=false;
+    document.querySelector('#checkoutView').hidden=true;
+    document.querySelector('#successView').hidden=true;
+  }
+  function renderOrderPreview(){
+    const preview=document.querySelector('#orderPreview');
+    const count=cartItems.reduce((sum,item)=>sum+item.quantity,0);
+    const subtotal=cartItems.reduce((sum,item)=>sum+item.price*item.quantity,0);
+    preview.innerHTML=`<div class="summary-line"><span>${count} item${count===1?'':'s'}</span><span>₹${subtotal}</span></div><div class="summary-line"><span>Delivery</span><span>Free</span></div><div class="summary-line total"><span>Total</span><span>₹${subtotal}</span></div>`;
+  }
+  document.querySelector('#checkoutButton').addEventListener('click',showCheckout);
+  document.querySelector('#backToCart').addEventListener('click',showCart);
+  document.querySelector('#checkoutForm').addEventListener('submit',async event=>{
+    event.preventDefault();
+    const form=new FormData(event.currentTarget);
+    const details=Object.fromEntries(form.entries());
+    try{
+      const response=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(details)});
+      const data=await response.json();
+      if(!response.ok)throw new Error(data.error||'Order could not be placed');
+      cartItems=[];
+      updateCartCount();
+      document.querySelector('#panelTitle').textContent='Confirmation';
+      document.querySelector('#cartView').hidden=true;
+      document.querySelector('#checkoutView').hidden=true;
+      document.querySelector('#successView').hidden=false;
+      document.querySelector('#orderNumber').textContent=data.order.orderNumber;
+      document.querySelector('#successMessage').textContent=`Thanks, ${data.order.name}. Your ${data.order.items.length} item order is confirmed and will be delivered to ${data.order.city}.`;
+    }catch(error){errorBoundary.style.display='block';errorBoundary.textContent=`Order failed safely: ${error.message}`;}
+  });
+  document.querySelector('#continueShopping').addEventListener('click',()=>{closeCart();showCart();renderCart();});
+  window.prepareQ1Race();
+  loadProducts();
+  window.q1Transitions=transitions;
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+Chrome and ChromeDriver are resolved by Selenium Manager. Chrome binary is explicitly set in config.TestConfig.

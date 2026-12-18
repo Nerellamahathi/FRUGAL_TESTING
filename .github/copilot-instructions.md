@@ -1,0 +1,4 @@
+- Work through the scaffold checklist systematically.
+- The project is Java 17+, Maven, Selenium 4, TestNG, Chrome, plus a local Node.js controlled demo.
+- Keep Selenium-only browser automation: no Playwright or fixed Thread.sleep waits.
+- Preserve genuine execution evidence and never fabricate PASS results.

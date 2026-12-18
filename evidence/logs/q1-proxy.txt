@@ -1,0 +1,8 @@
+Q1_PROXY request_url=http://127.0.0.1:8080/api/products correlation_id=8dac8916-94e7-4c51-81e6-cb4a098aeaea request_time_ns=1797618295544719100 response_time_ns=1797618300424012400 delay_ms=4878 status=200
+Q1_PROXY request_url=http://127.0.0.1:8080/api/products correlation_id=da700c2f-940e-4635-a99e-853b57c101e5 request_time_ns=1797618840684325400 response_time_ns=1797618844731183500 delay_ms=4046 status=200
+Q1_PROXY request_url=http://127.0.0.1:8080/api/products correlation_id=d8a2476a-f6b3-44b1-a3c0-d66458f4951e request_time_ns=1797618903378742300 response_time_ns=1797618908140090300 delay_ms=4761 status=200
+Q1_PROXY request_url=http://127.0.0.1:8080/api/products correlation_id=9991074f-8244-44eb-bfc8-4e03bcb87a61 request_time_ns=1797619087587124900 response_time_ns=1797619093175191800 delay_ms=5587 status=200
+Q1_PROXY request_url=http://127.0.0.1:8080/api/products correlation_id=bf1991b3-c42b-4877-872f-8a13c1e80893 request_time_ns=1797619155140663700 response_time_ns=1797619159141756900 delay_ms=4000 status=200
+Q1_PROXY request_url=http://127.0.0.1:8080/api/products correlation_id=ab63f311-71f8-4f1d-be22-5e7c16217e54 request_time_ns=1797619196723971000 response_time_ns=1797619199735925500 delay_ms=3011 status=200
+Q1_PROXY request_url=http://127.0.0.1:8080/api/products correlation_id=e055c413-6482-4a3e-9239-8423fa808ec2 request_time_ns=1797619524284658100 response_time_ns=1797619530110719000 delay_ms=5825 status=200
+Q1_PROXY request_url=http://127.0.0.1:8080/api/products correlation_id=43856407-b2ab-47cc-a64b-1e79a644f6a9 request_time_ns=1797619568847164300 response_time_ns=1797619573487485000 delay_ms=4640 status=200
